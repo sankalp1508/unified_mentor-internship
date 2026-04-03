@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Predictor</title>
+</head>
+<body>
+
+<h2>Stock Price Predictor 📈</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    Open: <input type="text" name="open"><br><br>
+    High: <input type="text" name="high"><br><br>
+    Low: <input type="text" name="low"><br><br>
+    Volume: <input type="text" name="volume"><br><br>
+
+    <button type="submit">Predict</button>
+</form>
+
+{% if prediction %}
+<h3>Predicted Closing Price: {{ prediction }}</h3>
+{% endif %}
+
+</body>
+</html>
